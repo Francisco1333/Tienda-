@@ -69,3 +69,14 @@ export interface DatosPublicos {
   obtenerProducto(host: string, slug: string): Promise<Producto | null>;
   crearPedido(host: string, datos: DatosPedido): Promise<ResultadoPedido>;
 }
+export interface UsuarioSesion {
+  id: string;
+  email: string;
+}
+
+// Sección B del contrato: sesión.
+export interface DatosSesion {
+  iniciarSesion(email: string, clave: string): Promise<{ usuario: UsuarioSesion }>;
+  cerrarSesion(): Promise<void>;
+  usuarioActual(): Promise<UsuarioSesion | null>;
+}
