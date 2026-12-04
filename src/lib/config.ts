@@ -35,3 +35,8 @@ export function configBase(baseId: string): ConfigBase {
     serviceKey: requerida(`${prefijo}_SERVICE_KEY`),
   };
 }
+// Dominio de la plataforma (portada y panel). Cualquier otro dominio se trata como una tienda.
+// Variable HOST_PLATAFORMA en .env.local, sin https:// ni puerto (ej. 'tuplataforma.com'). En local: 'localhost'.
+export function hostPlataforma(): string {
+  return (process.env.HOST_PLATAFORMA ?? "localhost").trim().toLowerCase();
+}

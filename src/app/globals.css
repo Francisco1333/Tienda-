@@ -24,3 +24,42 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+/* Títulos compartidos (portada, tiendas y páginas de aviso). Tamaño fluido, trazo apretado. */
+.titulo-xl {
+  font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.titulo-l {
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/*
+  TIENDA PÚBLICA. PaginaTienda pone el tema de la tienda como variables --tp-primario, --tp-fondo,
+  --tp-texto, --tp-acento (y sus "sobre-*", que son el color de texto legible encima de cada uno).
+  Aquí se derivan los grises de apoyo a partir de esos colores, para que cualquier paleta se vea coherente.
+*/
+.tienda {
+  --tp-radio: 0.375rem;
+  --tp-borde: color-mix(in srgb, var(--tp-texto) 16%, transparent);
+  --tp-suave: color-mix(in srgb, var(--tp-texto) 64%, var(--tp-fondo));
+  --tp-superficie: color-mix(in srgb, var(--tp-texto) 5%, var(--tp-fondo));
+  background: var(--tp-fondo);
+  color: var(--tp-texto);
+  font-family: var(--tp-fuente);
+}
+
+/* Foco visible sobre cualquier fondo: anillo de color de texto separado por una franja del color de fondo. */
+.tienda a:focus-visible,
+.tienda button:focus-visible {
+  outline: 2px solid var(--tp-texto);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--tp-fondo);
+}
